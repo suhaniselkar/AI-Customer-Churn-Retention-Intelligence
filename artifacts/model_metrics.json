@@ -1,0 +1,103 @@
+{
+    "model_name": "Random Forest",
+    "selection_metric": "cross_validation_roc_auc_mean",
+    "training_rows": 1092,
+    "holdout_rows": 308,
+    "feature_count": 11,
+    "features": [
+        "tenure_months",
+        "monthly_charges",
+        "total_charges",
+        "support_tickets",
+        "late_payments",
+        "avg_monthly_usage_gb",
+        "contract_type",
+        "payment_method",
+        "internet_service",
+        "has_dependents",
+        "paperless_billing"
+    ],
+    "threshold": 0.29,
+    "metrics": {
+        "roc_auc": 0.6676,
+        "accuracy": 0.5195,
+        "precision": 0.3767,
+        "recall": 0.8526,
+        "f1": 0.5226,
+        "confusion_matrix": [
+            [
+                79,
+                134
+            ],
+            [
+                14,
+                81
+            ]
+        ],
+        "threshold": 0.29
+    },
+    "all_candidates": {
+        "Logistic Regression": {
+            "roc_auc": 0.6721,
+            "accuracy": 0.5877,
+            "precision": 0.4048,
+            "recall": 0.7158,
+            "f1": 0.5171,
+            "confusion_matrix": [
+                [
+                    113,
+                    100
+                ],
+                [
+                    27,
+                    68
+                ]
+            ],
+            "threshold": 0.46
+        },
+        "Random Forest": {
+            "roc_auc": 0.6676,
+            "accuracy": 0.5195,
+            "precision": 0.3767,
+            "recall": 0.8526,
+            "f1": 0.5226,
+            "confusion_matrix": [
+                [
+                    79,
+                    134
+                ],
+                [
+                    14,
+                    81
+                ]
+            ],
+            "threshold": 0.29
+        }
+    },
+    "cross_validation": {
+        "Logistic Regression": {
+            "folds": 5,
+            "roc_auc_mean": 0.6527,
+            "roc_auc_std": 0.0232,
+            "accuracy_mean": 0.5998,
+            "f1_mean": 0.4957,
+            "oof_f1_at_selected_threshold": 0.5216
+        },
+        "Random Forest": {
+            "folds": 5,
+            "roc_auc_mean": 0.6597,
+            "roc_auc_std": 0.0401,
+            "accuracy_mean": 0.6841,
+            "f1_mean": 0.3927,
+            "oof_f1_at_selected_threshold": 0.5195
+        }
+    },
+    "validation": {
+        "strategy": "StratifiedKFold",
+        "folds": 5,
+        "random_state": 42,
+        "holdout_fraction": 0.22,
+        "threshold_selection": "Out-of-fold training probabilities; holdout not used"
+    },
+    "data_note": "Interpret metrics in the context of the dataset source. Synthetic demonstration data does not establish real-world business performance."
+}
